@@ -2,6 +2,8 @@
 
 This Python Shiny story uses the same grammar example to explain attention in text and in tables. It then compares peak-hour electricity demand forecasts from TabPFN and XGBoost in the context of day-ahead electricity markets. Python Shiny handles the controls, calculations, charts and downloads. Each browser session has its own filters and selected day. Sessions share the saved model predictions.
 
+Deployed to: https://yawitzd-data608-story7.share.connect.posit.cloud/
+
 ## Start the app
 
 Run `bash run.sh` from this directory. First launch uses uv to create `.venv-app` with Python 3.11 and install `requirements.txt`. Shiny is the only direct runtime dependency. Startup reads the files in `assets/` and `www/`. It never fits a model or downloads weights.
@@ -10,7 +12,9 @@ Edit the narrative and controls in `layout.py`, the reactive server in `app.py`,
 
 ## Deploy
 
-Deploy the Git checkout with `app.py` as the entry point. Install `requirements.txt` and run `shiny run app.py`. The app reads historical demand from `assets/load.csv`, hourly model probabilities from `assets/predictions.csv` and aggregate results and holidays from `assets/metrics.json`. Both scenarios are available without the original weather observations.
+After the first local launch, run `bash publish.sh` with the `cloud` account configured in rsconnect. This uses Python 3.11 from `.venv-app` and explicitly selects the files to publish. Avoid running `rsconnect deploy shiny .` directly. Its default bundle includes the local data and model cache even when Git ignores them.
+
+The app reads historical demand from `assets/load.csv`, hourly model probabilities from `assets/predictions.csv` and aggregate results and holidays from `assets/metrics.json`. Both scenarios are available without the original weather observations.
 
 ## Local data
 

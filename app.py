@@ -168,12 +168,12 @@ def server(input, output, session):
         i = index()
         return views.forecast_day(test[i], {k: rows[i] for k, rows in result()["predictions"].items()})
 
-    @render.download(filename="load_hist_data.csv", media_type="text/csv")
+    @render.download_link(filename="load_hist_data.csv", media_type="text/csv")
     def load_csv():
         return str(story.ASSETS / "load.csv")
 
     if HAS_WEATHER:
-        @render.download(filename="weather_2005-2007.zip", media_type="application/zip")
+        @render.download_link(filename="weather_2005-2007.zip", media_type="application/zip")
         def weather_zip():
             from io import BytesIO
             from zipfile import ZIP_DEFLATED, ZipFile

@@ -43,6 +43,7 @@ story.json
 .ssh/
 .gcloud/
 rsconnect/
+rsconnect-python/
 .rsconnect/
 id_rsa*
 id_ed25519*
